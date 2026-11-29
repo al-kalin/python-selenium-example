@@ -10,13 +10,16 @@ import base64
 import os
 from pathlib import Path
 import random
+import time
 
 import requests
+from selenium.common import TimeoutException
 
 from generator.generator import generated_file, generated_person
 from locators.elements_page_locators import (
     ButtonsPageLocators,
     CheckBoxPageLocators,
+    DynamicPropertiesPageLocators,
     LinksPageLocators,
     RadioButtonPageLocators,
     TextBoxPageLocators,
@@ -500,3 +503,64 @@ class UploadAndDownloadPage(BasePage):
             f.close()
         os.remove(path_name_file)
         return check_file
+
+
+class DynamicPropertiesPage(BasePage):
+    """
+    Page Object for the Dynamic Properties page.
+
+    Provides methods for checking dynamic element behavior.
+    """
+
+    locators = DynamicPropertiesPageLocators()
+
+    def check_enable_button(self):
+        """
+        Check whether the button becomes enabled.
+
+        Waits for the button to become clickable and handles
+        a TimeoutException if the button remains disabled.
+
+        Returns:
+            bool: True if the button becomes clickable, otherwise False.
+        """
+
+        try:
+            self.element_is_clickable(self.locators.ENABLE_AFTER_BUTTON)
+        except TimeoutException:
+            return False
+        return True
+
+    def check_change_of_color(self):
+        """
+        Check whether the button's text color changes over time.
+
+        Retrieves the button's initial text color, waits for 5 seconds,
+        and retrieves its color again.
+
+        Returns:
+            tuple: Initial and updated CSS color values.
+        """
+
+        color_button = self.element_is_present(self.locators.COLOR_CHANGE_BUTTON)
+        color_button_before = color_button.value_of_css_property("color")
+        time.sleep(5)
+        color_button_after = color_button.value_of_css_property("color")
+        return color_button_before, color_button_after
+
+    def check_appear_of_button(self):
+        """
+        Check whether the button becomes visible.
+
+        Waits for the button to become visible and handles
+        a TimeoutException if the button does not appear.
+
+        Returns:
+            bool: True if the button becomes visible, otherwise False.
+        """
+
+        try:
+            self.element_is_visiblle(self.locators.VISIBLE_AFTER_BUTTON)
+        except TimeoutException:
+            return False
+        return True

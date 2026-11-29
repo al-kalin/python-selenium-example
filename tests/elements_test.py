@@ -12,6 +12,7 @@ import random
 from pages.elements_page import (
     ButtonsPage,
     CheckBoxPage,
+    DynamicPropertiesPage,
     LinksPage,
     RadioButtonPage,
     TextBoxPage,
@@ -381,3 +382,55 @@ class TestElements:
             upload_download_page.open()
             check = upload_download_page.download_file()
             assert check is True, "the file has been downloaded"
+
+    class TestDynamicProperties:
+        """
+        Test suite for the Dynamic Properties page.
+
+        Covers dynamic button behavior, including button enablement,
+        color changes, and delayed element visibility.
+        """
+
+        def test_enable_button(self, driver):
+            """
+            Verify that the button becomes enabled after 5 seconds.
+
+            Checks that the button becomes clickable within the expected
+            time after opening the page.
+            """
+
+            dynamic_properties_page = DynamicPropertiesPage(
+                driver, "https://demoqa.com/dynamic-properties"
+            )
+            dynamic_properties_page.open()
+            enable = dynamic_properties_page.check_enable_button()
+            assert enable is True, "button did not enable after 5 second"
+
+        def test_change_color(self, driver):
+            """
+            Verify that the button's text color changes after 5 seconds.
+
+            Compares the button's initial and updated CSS color values.
+            """
+
+            dynamic_properties_page = DynamicPropertiesPage(
+                driver, "https://demoqa.com/dynamic-properties"
+            )
+            dynamic_properties_page.open()
+            color_before, color_after = dynamic_properties_page.check_change_of_color()
+            assert color_before != color_after, "colors have not been changed."
+
+        def test_appear_button(self, driver):
+            """
+            Verify that the hidden button appears after 5 seconds.
+
+            Checks that the button becomes visible within the expected
+            time after opening the page.
+            """
+
+            dynamic_properties_page = DynamicPropertiesPage(
+                driver, "https://demoqa.com/dynamic-properties"
+            )
+            dynamic_properties_page.open()
+            appear = dynamic_properties_page.check_appear_of_button()
+            assert appear is True, "button did not appear after 5 second"
