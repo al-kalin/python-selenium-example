@@ -15,3 +15,6 @@ __pycache__/
 
 # Temporary test files
 /temp/
+
+# Debug file
+debug_file.py
