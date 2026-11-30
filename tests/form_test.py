@@ -44,4 +44,4 @@ class TestForm:
             form_page.open()
             person_info = form_page.fill_form_fields()
             result = form_page.form_result()
-            assert person_info == result
+            assert person_info == result, "the form has not been filled"
