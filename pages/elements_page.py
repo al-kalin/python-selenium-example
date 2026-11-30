@@ -60,15 +60,15 @@ class TextBoxPage(BasePage):
         email = person_info.email
         current_address = person_info.current_address
         permanent_address = person_info.permanent_address
-        self.element_is_visiblle(self.locators.FULL_NAME).send_keys(full_name)
-        self.element_is_visiblle(self.locators.EMAIL).send_keys(email)
-        self.element_is_visiblle(self.locators.CURRENT_ADDRESS).send_keys(
+        self.element_is_visible(self.locators.FULL_NAME).send_keys(full_name)
+        self.element_is_visible(self.locators.EMAIL).send_keys(email)
+        self.element_is_visible(self.locators.CURRENT_ADDRESS).send_keys(
             current_address
         )
-        self.element_is_visiblle(self.locators.PERMANENT_ADDRESS).send_keys(
+        self.element_is_visible(self.locators.PERMANENT_ADDRESS).send_keys(
             permanent_address
         )
-        self.element_is_visiblle(self.locators.SUBMIT).click()
+        self.element_is_visible(self.locators.SUBMIT).click()
         return (
             full_name,
             email,
@@ -131,7 +131,7 @@ class CheckBoxPage(BasePage):
         Click random checkboxes.
         """
 
-        checkbox_item_list = self.element_are_visiblle(self.locators.CHECK_BOX_LIST)
+        checkbox_item_list = self.element_are_visible(self.locators.CHECK_BOX_LIST)
         count = 21
         while count != 0:
             item = checkbox_item_list[random.randint(1, 15)]
@@ -191,7 +191,7 @@ class RadioButtonPage(BasePage):
             "no": self.locators.NO_RADIOBUTTON,
             "impressive": self.locators.IMPRESSIVE_RADIOBUTTON,
         }
-        self.element_is_visiblle(choices[choice]).click()
+        self.element_is_visible(choices[choice]).click()
 
     def get_output_result(self):
         """
@@ -236,18 +236,16 @@ class WebTablePage(BasePage):
             age = person_info.age
             salary = person_info.salary
             department = person_info.department
-            self.element_is_visiblle(self.locators.ADD_BUTTON).click()
-            self.element_is_visiblle(self.locators.FIRST_NAME_INPUT).send_keys(
-                firstname
-            )
-            self.element_is_visiblle(self.locators.LAST_NAME_INPUT).send_keys(lastname)
-            self.element_is_visiblle(self.locators.EMAIL_INPUT).send_keys(email)
-            self.element_is_visiblle(self.locators.AGE_INPUT).send_keys(age)
-            self.element_is_visiblle(self.locators.SALARY_INPYT).send_keys(salary)
-            self.element_is_visiblle(self.locators.DEPARTMENT_INPUT).send_keys(
+            self.element_is_visible(self.locators.ADD_BUTTON).click()
+            self.element_is_visible(self.locators.FIRST_NAME_INPUT).send_keys(firstname)
+            self.element_is_visible(self.locators.LAST_NAME_INPUT).send_keys(lastname)
+            self.element_is_visible(self.locators.EMAIL_INPUT).send_keys(email)
+            self.element_is_visible(self.locators.AGE_INPUT).send_keys(age)
+            self.element_is_visible(self.locators.SALARY_INPYT).send_keys(salary)
+            self.element_is_visible(self.locators.DEPARTMENT_INPUT).send_keys(
                 department
             )
-            self.element_is_visiblle(self.locators.SUBMIT).click()
+            self.element_is_visible(self.locators.SUBMIT).click()
             count -= 1
             return [firstname, lastname, str(age), email, str(salary), department]
 
@@ -289,7 +287,7 @@ class WebTablePage(BasePage):
             key_word (str): The keyword used to search for a person
             in the web table.
         """
-        self.element_is_visiblle(self.locators.SEARCH_INPUT).send_keys(key_word)
+        self.element_is_visible(self.locators.SEARCH_INPUT).send_keys(key_word)
 
     def update_person_info(self):
         """
@@ -311,11 +309,11 @@ class WebTablePage(BasePage):
 
         person_info = next(generated_person())
         age = person_info.age
-        self.element_is_visiblle(self.locators.EDIT_BUTTON).click()
-        age_input = self.element_is_visiblle(self.locators.AGE_INPUT)
+        self.element_is_visible(self.locators.EDIT_BUTTON).click()
+        age_input = self.element_is_visible(self.locators.AGE_INPUT)
         age_input.clear()
         age_input.send_keys(age)
-        self.element_is_visiblle(self.locators.SUBMIT).click()
+        self.element_is_visible(self.locators.SUBMIT).click()
         return str(age)
 
     def delete_person(self):
@@ -329,7 +327,7 @@ class WebTablePage(BasePage):
         Expected result:
             The person's record is successfully deleted from the web table.
         """
-        self.element_is_visiblle(self.locators.DELETE_BUTTON).click()
+        self.element_is_visible(self.locators.DELETE_BUTTON).click()
 
 
 class ButtonsPage(BasePage):
@@ -361,18 +359,18 @@ class ButtonsPage(BasePage):
         """
         if type_click == "double":
             self.action_double_click(
-                self.element_is_visiblle(self.locators.DOUBLE_CLICK_BUTTON)
+                self.element_is_visible(self.locators.DOUBLE_CLICK_BUTTON)
             )
             return self.check_clicked_on_the_button(self.locators.SUCCCESS_DOUBLE)
 
         if type_click == "right":
             self.action_right_click(
-                self.element_is_visiblle(self.locators.RIGHT_CLICK_BUTTON)
+                self.element_is_visible(self.locators.RIGHT_CLICK_BUTTON)
             )
             return self.check_clicked_on_the_button(self.locators.SUCCCESS_RIGHT)
 
         if type_click == "click":
-            self.element_is_visiblle(self.locators.CLICK_ME_BUTTON).click()
+            self.element_is_visible(self.locators.CLICK_ME_BUTTON).click()
             return self.check_clicked_on_the_button(self.locators.SUCCCESS_CLICK_ME)
 
     def check_clicked_on_the_button(self, element):
@@ -412,7 +410,7 @@ class LinksPage(BasePage):
             tuple: The link URL and either the opened tab URL or
             the HTTP response status code.
         """
-        simple_link = self.element_is_visiblle(self.locators.SIMPLE_LINK)
+        simple_link = self.element_is_visible(self.locators.SIMPLE_LINK)
         link_href = simple_link.get_attribute("href")
         request = requests.get(link_href)
         if request.status_code == 200:
@@ -466,14 +464,11 @@ class UploadAndDownloadPage(BasePage):
             tuple: Original file name and uploaded file name.
         """
 
-        file_path = generated_file()
+        file_path, file_name = generated_file()
         self.element_is_present(self.locators.UPLOAD_FILE).send_keys(file_path)
         os.remove(file_path)
         text = self.element_is_present(self.locators.UPLOADED_FILE_PATH).text
-        return (
-            file_path.replace("\\", "/").split("/")[-1],
-            text.replace("\\", "/").split("/")[-1],
-        )
+        return (file_name, text.replace("\\", "/").split("/")[-1])
 
     def download_file(self):
         """
@@ -560,7 +555,7 @@ class DynamicPropertiesPage(BasePage):
         """
 
         try:
-            self.element_is_visiblle(self.locators.VISIBLE_AFTER_BUTTON)
+            self.element_is_visible(self.locators.VISIBLE_AFTER_BUTTON)
         except TimeoutException:
             return False
         return True
