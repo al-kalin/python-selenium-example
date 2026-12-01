@@ -30,6 +30,8 @@ def generated_person():
         - Department
         - Current address
         - Permanent address
+        - Mobile
+        - Date of Birth
 
     Yields:
         Person: A Person object populated with randomly generated data.
@@ -45,6 +47,8 @@ def generated_person():
         department=faker_en.company(),
         current_address=faker_en.address(),
         permanent_address=faker_en.address(),
+        mobile=faker_en.numerify("##########"),
+        date_of_birth=faker_en.date_of_birth(None, 16, 85),
     )
 
 
@@ -58,12 +62,47 @@ def generated_file():
     Returns:
         tuple: File name and full path to the generated file.
     """
+    file_name = f"file_test{random.randint(0, 999)}.txt"
     path = (
         Path(__file__).resolve().parent.parent
         / "temp"
-        / f"file_test{random.randint(0, 999)}.txt"
+        / file_name
     )
     file = open(path, "w+")
     file.write(f"Hello world {random.randint(0, 999)}")
     file.close()
-    return file.name
+    file_path = file.name
+    return file_path, file_name
+
+
+def generator_subjects():
+    """
+    Generate a random subject from a predefined list of subjects.
+
+    Steps:
+        1. Create a list of available subjects.
+        2. Select a random subject from the list.
+        3. Return the selected subject.
+
+    Returns:
+        str: A randomly selected subject.
+    """
+
+    subject = [
+        'Hindi',
+        'English',
+        'Maths',
+        'Physics',
+        'Chemistry',
+        'Biology',
+        'Computer Science',
+        'Commerce',
+        'Accounting',
+        'Economics',
+        'Arts',
+        'Social Studies',
+        'History',
+        'Civics'
+    ]
+    random_subject = random.choice(subject)
+    return random_subject

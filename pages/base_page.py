@@ -26,22 +26,111 @@ class BasePage:
         self.url = url
 
     def open(self):
+        """
+        Open the web page using the specified URL.
+
+        Steps:
+            1. Navigate the browser to the URL provided during initialization.
+
+        Expected result:
+            The specified web page is successfully opened in the browser.
+        """
+
         self.driver.get(self.url)
 
-    def element_is_visiblle(self, locator, timeout=5):
+    def element_is_visible(self, locator, timeout=5):
+        """
+        Wait until the specified web element becomes visible.
+
+        Steps:
+            1. Locate the element on the page.
+            2. Scroll the page until the element comes into view.
+            3. Wait until the element is visible.
+            4. Return the located element.
+
+        Args:
+            locator (tuple): Locator used to find the web element.
+            timeout (int): Maximum time to wait for the element to become visible.
+                Defaults to 5 seconds.
+
+        Returns:
+            WebElement: The visible web element.
+
+        Expected result:
+            The specified element becomes visible within the given timeout.
+        """
+
+        self.go_to_element(self.element_is_present(locator))
         return wait(self.driver, timeout).until(
             EC.visibility_of_element_located(locator)
         )
 
-    def element_are_visiblle(self, locator, timeout=5):
+    def element_are_visible(self, locator, timeout=5):
+        """
+        Wait until all web elements matching the specified locator become visible.
+
+        Steps:
+            1. Wait until all matching elements are visible on the page.
+            2. Return the list of visible elements.
+
+        Args:
+            locator (tuple): Locator used to find the web elements.
+            timeout (int): Maximum time to wait for all elements to become visible.
+                Defaults to 5 seconds.
+
+        Returns:
+            list: A list of visible WebElement objects.
+
+        Expected result:
+            All matching elements become visible within the specified timeout.
+        """
+
         return wait(self.driver, timeout).until(
             EC.visibility_of_all_elements_located(locator)
         )
 
     def element_is_present(self, locator, timeout=5):
+        """
+        Wait until the specified web element is present in the DOM.
+
+        Steps:
+            1. Wait until an element matching the specified locator is present in the DOM.
+            2. Return the located element.
+
+        Args:
+            locator (tuple): Locator used to find the web element.
+            timeout (int): Maximum time to wait for the element to appear.
+                Defaults to 5 seconds.
+
+        Returns:
+            WebElement: The located web element.
+
+        Expected result:
+            The specified element is present in the DOM within the given timeout.
+        """
+
         return wait(self.driver, timeout).until(EC.presence_of_element_located(locator))
 
     def elements_are_present(self, locator, timeout=5):
+        """
+        Wait until all web elements matching the specified locator are present in the DOM.
+
+        Steps:
+            1. Wait until all elements matching the specified locator are present in the DOM.
+            2. Return the list of located elements.
+
+        Args:
+            locator (tuple): Locator used to find the web elements.
+            timeout (int): Maximum time to wait for the elements to appear.
+                Defaults to 5 seconds.
+
+        Returns:
+            list: A list of WebElement objects matching the specified locator.
+
+        Expected result:
+            All matching elements are present in the DOM within the given timeout.
+        """
+
         return wait(self.driver, timeout).until(
             EC.presence_of_all_elements_located(locator)
         )
@@ -66,11 +155,51 @@ class BasePage:
             return []
 
     def element_is_not_visible(self, locator, timeout=5):
+        """
+        Wait until the specified web element becomes invisible or is no longer present in the DOM.
+
+        Steps:
+            1. Wait until the element matching the specified locator becomes invisible
+            or is removed from the DOM.
+            2. Return the result of the wait condition.
+
+        Args:
+            locator (tuple): Locator used to find the web element.
+            timeout (int): Maximum time to wait for the element to become invisible.
+                Defaults to 5 seconds.
+
+        Returns:
+            bool: True if the element becomes invisible or is no longer present.
+
+        Expected result:
+            The specified element becomes invisible or is removed from the DOM
+            within the given timeout.
+        """
+
         return wait(self.driver, timeout).until(
             EC.invisibility_of_element_located(locator)
         )
 
     def element_is_clickable(self, locator, timeout=5):
+        """
+        Wait until the specified web element becomes clickable.
+
+        Steps:
+            1. Wait until the element matching the specified locator is visible and enabled.
+            2. Return the located element.
+
+        Args:
+            locator (tuple): Locator used to find the web element.
+            timeout (int): Maximum time to wait for the element to become clickable.
+                Defaults to 5 seconds.
+
+        Returns:
+            WebElement: The clickable web element.
+
+        Expected result:
+            The specified element becomes visible and enabled within the given timeout.
+        """
+
         return wait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
 
     def go_to_element(self, element):
@@ -144,3 +273,20 @@ class BasePage:
             WebDriver successfully switches focus to the specified browser window.
         """
         self.driver.switch_to.window(self.driver.window_handles[index])
+
+    def remove_footer(self):
+        """
+        Remove the footer element from the current web page using JavaScript.
+
+        Steps:
+            1. Execute a JavaScript command using WebDriver.
+            2. Locate the footer element on the page.
+            3. Remove the footer element from the DOM.
+
+        Expected result:
+            The footer element is successfully removed from the page.
+        """
+
+        self.driver.execute_script(
+            "document.getElementsByTagName('footer')[0].remove();"
+        )
