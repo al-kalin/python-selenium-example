@@ -1,11 +1,22 @@
-from pages.alerts_frame_windows_page import BrowserWindowsPage
+from pages.alerts_frame_windows_page import AlertsPage, BrowserWindowsPage
 
 
 class TestAlertsFrameWindows:
 
     class TestBrowserWindows:
+        """
+        Test suite for browser tabs and windows functionality.
+
+        Contains tests for opening new tabs and separate browser windows.
+        """
 
         def test_new_tab(self, driver):
+            """
+            Verify that a new browser tab opens successfully.
+
+            Checks whether the newly opened tab displays the expected text.
+            """
+
             browser_windows_page = BrowserWindowsPage(
                 driver, "https://demoqa.com/browser-windows"
             )
@@ -16,6 +27,12 @@ class TestAlertsFrameWindows:
             ), "the new tab has not opened or an incorrect tab has opened"
 
         def test_new_window(self, driver):
+            """
+            Verify that a new browser window opens successfully.
+
+            Checks whether the newly opened window displays the expected text.
+            """
+
             browser_windows_page = BrowserWindowsPage(
                 driver, "https://demoqa.com/browser-windows"
             )
@@ -24,3 +41,65 @@ class TestAlertsFrameWindows:
             assert (
                 text_result == "This is a sample page"
             ), "the new window has not opened or an incorrect window has opened"
+
+    class TestAlerts:
+        """
+        Test suite for JavaScript alerts functionality.
+
+        Contains tests for simple alerts, delayed alerts,
+        confirmation boxes, and prompt boxes.
+        """
+
+        def test_see_alert(self, driver):
+            """
+            Verify that a simple JavaScript alert appears.
+
+            Checks whether the alert displays the expected message.
+            """
+
+            alerts_page = AlertsPage(driver, "https://demoqa.com/alerts")
+            alerts_page.open()
+            alert_text = alerts_page.check_see_alert()
+            assert alert_text == "You clicked a button", "Alert did not show up"
+
+        def test_alert_appear_after_5_sec(self, driver):
+            """
+            Verify that an alert appears after a five-second delay.
+
+            Checks whether the delayed alert displays the expected message.
+            """
+
+            alerts_page = AlertsPage(driver, "https://demoqa.com/alerts")
+            alerts_page.open()
+            alert_text = alerts_page.check_alert_appear_5_sec()
+            assert (
+                alert_text == "This alert appeared after 5 seconds"
+            ), "Alert did not show up"
+
+        def test_confirm_alert(self, driver):
+            """
+            Verify that a confirmation alert can be handled.
+
+            Checks whether the page displays the correct result
+            after the alert is randomly accepted or dismissed.
+            """
+
+            alerts_page = AlertsPage(driver, "https://demoqa.com/alerts")
+            alerts_page.open()
+            text_result, action = alerts_page.check_confirm_box_alert()
+            assert text_result == f"You selected {action}", "Alert did not show up"
+
+        def test_prompt_alert(self, driver):
+            """
+            Verify that a prompt alert accepts and displays entered text.
+
+            Checks whether the randomly generated text entered into
+            the prompt alert appears in the resulting page message.
+            """
+
+            alerts_page = AlertsPage(driver, "https://demoqa.com/alerts")
+            alerts_page.open()
+            text, text_result = alerts_page.check_prompt_box_alert()
+            assert (
+                text in text_result
+            ), "Prompt alert result does not contain the entered text"
