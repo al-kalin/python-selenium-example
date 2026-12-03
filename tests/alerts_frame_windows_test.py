@@ -1,4 +1,4 @@
-from pages.alerts_frame_windows_page import AlertsPage, BrowserWindowsPage
+from pages.alerts_frame_windows_page import AlertsPage, BrowserWindowsPage, FramesPage
 
 
 class TestAlertsFrameWindows:
@@ -103,3 +103,35 @@ class TestAlertsFrameWindows:
             assert (
                 text in text_result
             ), "Prompt alert result does not contain the entered text"
+
+    class TestFramesPage:
+        """
+        Test suite for the Frames page.
+
+        Contains test cases for verifying frame content and dimensions.
+        """
+
+        def test_frames(self, driver):
+            """
+            Verify that both frames display the expected content and dimensions.
+
+            Checks the heading text, width, and height of the first and
+            second frames.
+
+            Args:
+                driver: Selenium WebDriver fixture used to interact with the browser.
+            """
+            frames_page = FramesPage(driver, "https://demoqa.com/frames")
+            frames_page.open()
+            result_frame1 = frames_page.check_frame("frame1")
+            result_frame2 = frames_page.check_frame("frame2")
+            assert result_frame1 == [
+                "This is a sample page",
+                "500px",
+                "350px",
+            ], "Frame 1 content or dimensions are incorrect"
+            assert result_frame2 == [
+                "This is a sample page",
+                "100px",
+                "100px",
+            ], "Frame 2 content or dimensions are incorrect"

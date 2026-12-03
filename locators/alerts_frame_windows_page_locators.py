@@ -28,3 +28,12 @@ class AlertsPageLocators:
 
     CONFIRM_BOX_ALERT_RESULT = (By.CSS_SELECTOR, "span[id='confirmResult']")
     PROMPT_BOX_ALERT_RESULT = (By.CSS_SELECTOR, "span[id='promptResult']")
+
+class FramesPageLocators:
+    """
+    Locators for elements on the Frames page.
+    """
+
+    FIRST_FRAME = (By.CSS_SELECTOR, "iframe[id='frame1']")
+    SECOND_FRAME = (By.CSS_SELECTOR, "iframe[id='frame2']")
+    TITLE_FRAME = (By.CSS_SELECTOR, "h1[id='sampleHeading']")
