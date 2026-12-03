@@ -1,4 +1,4 @@
-from pages.alerts_frame_windows_page import AlertsPage, BrowserWindowsPage, FramesPage
+from pages.alerts_frame_windows_page import AlertsPage, BrowserWindowsPage, FramesPage, NestedFramesPage
 
 
 class TestAlertsFrameWindows:
@@ -135,3 +135,27 @@ class TestAlertsFrameWindows:
                 "100px",
                 "100px",
             ], "Frame 2 content or dimensions are incorrect"
+
+    class TestNestedFramesPage:
+        """
+        Test suite for the Nested Frames page.
+
+        Contains test cases for verifying parent and child frame functionality.
+        """
+
+        def test_nested_frames(self, driver):
+            """
+            Verify that the parent frame and its nested child frame exist.
+
+            Checks whether the expected text is displayed inside both
+            the parent frame and the child iframe.
+
+            Args:
+                driver: Selenium WebDriver fixture used to interact with the browser.
+            """
+
+            nested_frames_page = NestedFramesPage(driver, "https://demoqa.com/nestedframes")
+            nested_frames_page.open()
+            parent_text, child_text = nested_frames_page.check_nested_frames()
+            assert parent_text == "Parent frame", "Parent frame does not exist"
+            assert child_text == "Child Iframe", "Child frame does not exist"

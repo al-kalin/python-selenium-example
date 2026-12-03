@@ -6,6 +6,7 @@ from locators.alerts_frame_windows_page_locators import (
     AlertsPageLocators,
     BrowserWindowsPageLocators,
     FramesPageLocators,
+    NestedFramesPageLocators,
 )
 from pages.base_page import BasePage
 
@@ -173,3 +174,35 @@ class FramesPage(BasePage):
             finally:
                 self.driver.switch_to.default_content()
             return [text, width, height]
+
+class NestedFramesPage(BasePage):
+    """
+    Page object for the Nested Frames page.
+
+    Inherits common browser interaction methods from BasePage.
+    Provides functionality for accessing and verifying nested frame content.
+    """
+
+    locators = NestedFramesPageLocators()
+
+    def check_nested_frames(self):
+        """
+        Switches between nested frames and retrieves their displayed text.
+
+        First, switches to the parent frame and retrieves its text.
+        Then, switches to the child frame nested inside the parent frame
+        and retrieves its text.
+
+        Returns:
+            tuple: A tuple containing:
+                - str: Text displayed in the parent frame.
+                - str: Text displayed in the child frame.
+        """
+        
+        parent_frame = self.element_is_present(self.locators.PARENT_FRAME)
+        self.driver.switch_to.frame(parent_frame)
+        parent_text = self.element_is_present(self.locators.PARENT_FRAME_TEXT).text
+        child_frame = self.element_is_present(self.locators.CHILD_FRAME)
+        self.driver.switch_to.frame(child_frame)
+        child_text = self.element_is_present(self.locators.CHILD_FRAME_TEXT).text
+        return parent_text, child_text
