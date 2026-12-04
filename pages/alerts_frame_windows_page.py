@@ -6,6 +6,7 @@ from locators.alerts_frame_windows_page_locators import (
     AlertsPageLocators,
     BrowserWindowsPageLocators,
     FramesPageLocators,
+    ModalDialogsPageLocators,
     NestedFramesPageLocators,
 )
 from pages.base_page import BasePage
@@ -126,6 +127,7 @@ class AlertsPage(BasePage):
         ).text
         return text, text_result
 
+
 class FramesPage(BasePage):
     """
     Page object for the Frames page.
@@ -156,8 +158,8 @@ class FramesPage(BasePage):
 
         if frame_num == "frame1":
             frame = self.element_is_present(self.locators.FIRST_FRAME)
-            width = frame.get_attribute('width')
-            height = frame.get_attribute('height')
+            width = frame.get_attribute("width")
+            height = frame.get_attribute("height")
             try:
                 self.driver.switch_to.frame(frame)
                 text = self.element_is_present(self.locators.TITLE_FRAME).text
@@ -166,14 +168,15 @@ class FramesPage(BasePage):
             return [text, width, height]
         if frame_num == "frame2":
             frame = self.element_is_present(self.locators.SECOND_FRAME)
-            width = frame.get_attribute('width')
-            height = frame.get_attribute('height')
+            width = frame.get_attribute("width")
+            height = frame.get_attribute("height")
             try:
                 self.driver.switch_to.frame(frame)
                 text = self.element_is_present(self.locators.TITLE_FRAME).text
             finally:
                 self.driver.switch_to.default_content()
             return [text, width, height]
+
 
 class NestedFramesPage(BasePage):
     """
@@ -198,7 +201,7 @@ class NestedFramesPage(BasePage):
                 - str: Text displayed in the parent frame.
                 - str: Text displayed in the child frame.
         """
-        
+
         parent_frame = self.element_is_present(self.locators.PARENT_FRAME)
         self.driver.switch_to.frame(parent_frame)
         parent_text = self.element_is_present(self.locators.PARENT_FRAME_TEXT).text
@@ -206,3 +209,37 @@ class NestedFramesPage(BasePage):
         self.driver.switch_to.frame(child_frame)
         child_text = self.element_is_present(self.locators.CHILD_FRAME_TEXT).text
         return parent_text, child_text
+
+
+class ModalDialogsPage(BasePage):
+    """
+    Page object for the Modal Dialogs page.
+
+    Inherits common browser interaction methods from BasePage.
+    Provides functionality for opening and verifying modal dialogs.
+    """
+
+    locators = ModalDialogsPageLocators()
+
+    def check_modal_dialog(self):
+        """
+        Opens small and large modal dialogs and retrieves their information.
+
+        Opens the small modal, retrieves its title and body text length,
+        and closes it. Then opens the large modal and retrieves its title
+        and body text length.
+
+        Returns:
+            tuple: A tuple containing two lists:
+                - list: Small modal title and body text length.
+                - list: Large modal title and body text length.
+        """
+
+        self.element_is_visible(self.locators.SMALL_MODAL_BUTTON).click()
+        title_small = self.element_is_visible(self.locators.SMALL_MODAL_TITLE).text
+        body_small_text = self.element_is_visible(self.locators.SMALL_MODAL_BODY).text
+        self.element_is_visible(self.locators.SMALL_MODAL_CLOSE_BUTTON).click()
+        self.element_is_visible(self.locators.LARGE_MODAL_BUTTON).click()
+        title_large = self.element_is_visible(self.locators.LARGE_MODAL_TITLE).text
+        body_large_text = self.element_is_visible(self.locators.LARGE_MODAL_BODY).text
+        return [title_small, len(body_small_text)], [title_large, len(body_large_text)]

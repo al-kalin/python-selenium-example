@@ -1,4 +1,10 @@
-from pages.alerts_frame_windows_page import AlertsPage, BrowserWindowsPage, FramesPage, NestedFramesPage
+from pages.alerts_frame_windows_page import (
+    AlertsPage,
+    BrowserWindowsPage,
+    FramesPage,
+    ModalDialogsPage,
+    NestedFramesPage,
+)
 
 
 class TestAlertsFrameWindows:
@@ -154,8 +160,39 @@ class TestAlertsFrameWindows:
                 driver: Selenium WebDriver fixture used to interact with the browser.
             """
 
-            nested_frames_page = NestedFramesPage(driver, "https://demoqa.com/nestedframes")
+            nested_frames_page = NestedFramesPage(
+                driver, "https://demoqa.com/nestedframes"
+            )
             nested_frames_page.open()
             parent_text, child_text = nested_frames_page.check_nested_frames()
             assert parent_text == "Parent frame", "Parent frame does not exist"
             assert child_text == "Child Iframe", "Child frame does not exist"
+
+    class TestModalDialogPage:
+        """
+        Test suite for the Modal Dialogs page.
+
+        Contains test cases for verifying small and large modal dialogs.
+        """
+
+        def test_modal_dialogs(self, driver):
+            """
+            Verify that small and large modal dialogs display the expected content.
+
+            Checks the titles of both modal dialogs and verifies that
+            the large modal contains more text than the small modal.
+
+            Args:
+                driver: Selenium WebDriver fixture used to interact with the browser.
+            """
+
+            modal_dialogs_page = ModalDialogsPage(
+                driver, "https://demoqa.com/modal-dialogs"
+            )
+            modal_dialogs_page.open()
+            small_modal, large_modal = modal_dialogs_page.check_modal_dialog()
+            assert (
+                small_modal[1] < large_modal[1]
+            ), "text from small dialog is less then text from large dialog"
+            assert small_modal[0] == "Small Modal", "The header is not 'Small Modal'"
+            assert large_modal[0] == "Large Modal", "The header is not 'Large Modal'"
