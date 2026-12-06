@@ -65,7 +65,7 @@ class BasePage:
             EC.visibility_of_element_located(locator)
         )
 
-    def element_are_visible(self, locator, timeout=5):
+    def elements_are_visible(self, locator, timeout=5):
         """
         Wait until all web elements matching the specified locator become visible.
 

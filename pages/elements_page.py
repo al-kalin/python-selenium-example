@@ -131,7 +131,7 @@ class CheckBoxPage(BasePage):
         Click random checkboxes.
         """
 
-        checkbox_item_list = self.element_are_visible(self.locators.CHECK_BOX_LIST)
+        checkbox_item_list = self.elements_are_visible(self.locators.CHECK_BOX_LIST)
         count = 21
         while count != 0:
             item = checkbox_item_list[random.randint(1, 15)]
