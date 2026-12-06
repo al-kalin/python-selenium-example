@@ -30,3 +30,29 @@ class AccordianPageLocators:
         By.CSS_SELECTOR,
         "div[class='accordion-item']:nth-of-type(3) p",
     )
+
+
+class AutoCompletePageLocators:
+    """
+    Locators for elements on the Auto Complete page.
+    """
+    # multiple
+
+    MULTIPLE_INPUT = (By.CSS_SELECTOR, "input[id='autoCompleteMultipleInput']")
+    MULTIPLE_VALUE = (
+        By.CSS_SELECTOR,
+        "div[class*='auto-complete__multi-value__label']",
+    )
+    MULTIPLE_VALUE_REMOVE = (
+        By.CSS_SELECTOR,
+        "div[class*='auto-complete__multi-value__remove'] svg path",
+    )
+    MULTIPLE_VALUE_REMOVE_ALL = (
+        By.CSS_SELECTOR,
+        "div[class*='auto-complete__clear-indicator'] svg path",
+    )
+
+    # single
+
+    SINGLE_INPUT = (By.CSS_SELECTOR, "input[id='autoCompleteSingleInput']")
+    SINGLE_VALUE = (By.CSS_SELECTOR, "div[class*='auto-complete__single-value']")
