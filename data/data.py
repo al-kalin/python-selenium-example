@@ -40,3 +40,14 @@ class Person:
     permanent_address: str = None
     mobile: int = None
     date_of_birth: str = None
+
+@dataclass
+class Color:
+    """
+    Store a list of color names.
+
+    Attributes:
+        color_name (list): A list of predefined color names.
+            Defaults to None.
+    """
+    color_name: list = None

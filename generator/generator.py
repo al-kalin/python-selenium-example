@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 
 from faker import Faker
-from data.data import Person
+from data.data import Color, Person
 
 faker_en = Faker("en")
 Faker.seed()
@@ -63,11 +63,7 @@ def generated_file():
         tuple: File name and full path to the generated file.
     """
     file_name = f"file_test{random.randint(0, 999)}.txt"
-    path = (
-        Path(__file__).resolve().parent.parent
-        / "temp"
-        / file_name
-    )
+    path = Path(__file__).resolve().parent.parent / "temp" / file_name
     file = open(path, "w+")
     file.write(f"Hello world {random.randint(0, 999)}")
     file.close()
@@ -89,20 +85,45 @@ def generator_subjects():
     """
 
     subject = [
-        'Hindi',
-        'English',
-        'Maths',
-        'Physics',
-        'Chemistry',
-        'Biology',
-        'Computer Science',
-        'Commerce',
-        'Accounting',
-        'Economics',
-        'Arts',
-        'Social Studies',
-        'History',
-        'Civics'
+        "Hindi",
+        "English",
+        "Maths",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Computer Science",
+        "Commerce",
+        "Accounting",
+        "Economics",
+        "Arts",
+        "Social Studies",
+        "History",
+        "Civics",
     ]
     random_subject = random.choice(subject)
     return random_subject
+
+
+def generator_color():
+    """
+    Generate a Color object containing a list of predefined color names.
+
+    Yields:
+        Color: A Color object with a list of color names.
+    """
+
+    yield Color(
+        color_name=[
+            "Red",
+            "Blue",
+            "Green",
+            "Yellow",
+            "Purple",
+            "Black",
+            "White",
+            "Voilet",
+            "Indigo",
+            "Magenta",
+            "Aqua",
+        ]
+    )
